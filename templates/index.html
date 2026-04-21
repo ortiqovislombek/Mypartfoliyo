@@ -1,0 +1,726 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islombek · Python Backend Dasturchi</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Alohida CSS fayl -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="#home" class="logo">
+                    <span class="logo-bracket">{</span>
+                    <span class="logo-text">Islombek</span>
+                    <span class="logo-bracket">}</span>
+                    <span class="logo-dot">.py</span>
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">_bosh sahifa</a></li>
+                    <li><a href="#projects">_loyihalar</a></li>
+                    <li><a href="#skills">_ko'nikmalar</a></li>
+                    <li><a href="#contact">_aloqa</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-code"></i>
+                        <span>Ish takliflariga ochiq</span>
+                        <span class="badge-status"></span>
+                    </div>
+                    
+                    <h1 class="hero-title">
+                        <span class="hero-greeting">Salom, men</span>
+                        <span class="gradient-text">Islombek</span>
+                    </h1>
+                    
+                    <div class="hero-typed">
+                        <span class="typed-text"></span>
+                        <span class="cursor">&nbsp;</span>
+                    </div>
+                    
+                    <p class="hero-description">
+                        <i class="fas fa-quote-left"></i>
+                      Python backend dasturchi. 1 yillik amaliy tajriba davomida Django, FastAPI va Aiogram 
+texnologiyalarida 5 ta real loyihani yakunlaganman. Hozirda o'z bilimlarimni chuqurlashtirish 
+va yangi loyihalarda ishtirok etishga tayyorman. Tez o'rganuvchi, mas'uliyatli va natijaga yo'naltirilgan.
+                        <i class="fas fa-quote-right"></i>
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="5">0</span>
+                            <span class="stat-label">Loyihalar</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="3">0</span>
+                            <span class="stat-label">Mijozlar</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="4">0</span>
+                            <span class="stat-label">API lar</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="1">0</span>
+                            <span class="stat-label">Yil tajriba</span>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">
+                            <i class="fas fa-folder-open"></i>
+                            Loyihalarim
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            <i class="fas fa-paper-plane"></i>
+                            Bog'lanish
+                        </a>
+                        <a href="{{info.git_link}}" class="btn btn-icon" title="GitHub" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="{{info.telegram}}" class="btn btn-icon" title="Telegram" target="_blank">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-terminal">
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title">islombek@portfolio:~$</span>
+                        </div>
+                        <div class="terminal-body">
+                            <p><span class="prompt">$</span> <span class="command">python --version</span></p>
+                            <p class="output">Python 3.10.12</p>
+                            
+                            <p><span class="prompt">$</span> <span class="command">pip list | grep django</span></p>
+                            <p class="output">Django 4.2.7</p>
+                            <p class="output">djangorestframework 3.14.0</p>
+                            
+                            <p><span class="prompt">$</span> <span class="command">python manage.py status</span></p>
+                            <p class="output success">● Junior Developer - Active</p>
+                            <p class="output success">✓ Open to work</p>
+                            
+                            <p><span class="prompt">$</span> <span class="command typing">_</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-scroll">
+            <a href="#projects">
+                <span>Pastga</span>
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+ <section id="projects" class="projects">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-subtitle">
+                <i class="fas fa-code-branch"></i>
+                Loyihalarim
+            </span>
+            <h2 class="section-title">Oxirgi <span>loyihalarim</span></h2>
+            <p class="section-description">
+                Python, Django, FastAPI va Aiogram yordamida yaratgan loyihalarim
+            </p>
+        </div>
+
+        <!-- Kategoriya filtrlari -->
+        <div class="projects-filter">
+            <button class="filter-btn active" data-filter="all">Barchasi <span class="count">4</span></button>
+            <button class="filter-btn" data-filter="django">Django <span class="count">2</span></button>
+            <button class="filter-btn" data-filter="fastapi">FastAPI <span class="count">1</span></button>
+            <button class="filter-btn" data-filter="aiogram">Aiogram <span class="count">1</span></button>
+            <button class="filter-btn" data-filter="api">API <span class="count">2</span></button>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1 - Online Kurs Platformasi (Django) -->
+            <div class="project-card" data-category="django web">
+                <div class="project-badge">Django</div>
+                <div class="project-header">
+                    <div class="project-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="project-links-top">
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                
+                <div class="project-info">
+                    <h3>Online Kurs Platformasi</h3>
+                    <p>Django asosida yaratilgan online kurslar platformasi. Foydalanuvchilar ro'yxatdan o'tib, kurslarni ko'rishi mumkin.</p>
+                    
+                    <div class="project-tech">
+                        <span><i class="fab fa-python"></i> Django</span>
+                        <span><i class="fas fa-database"></i> SQLite</span>
+                        <span><i class="fas fa-lock"></i> Auth</span>
+                        <span><i class="fas fa-palette"></i> Bootstrap</span>
+                    </div>
+                    
+                    <div class="project-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Foydalanuvchi autentifikatsiyasi</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Admin panel</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Kurslar va darslar</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-stats">
+                        <span><i class="far fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-code-branch"></i> Django 4.2</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="#" class="project-link"><i class="fab fa-github"></i> Kod</a>
+                        <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 - E-commerce REST API (Django/API) -->
+            <div class="project-card" data-category="django api">
+                <div class="project-badge">DRF</div>
+                <div class="project-header">
+                    <div class="project-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <div class="project-links-top">
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" title="API Docs"><i class="fas fa-book"></i></a>
+                    </div>
+                </div>
+                
+                <div class="project-info">
+                    <h3>E-commerce REST API</h3>
+                    <p>Django REST Framework yordamida yaratilgan online do'kon uchun backend API. JWT autentifikatsiya va Swagger dokumentatsiya.</p>
+                    
+                    <div class="project-tech">
+                        <span><i class="fab fa-python"></i> DRF</span>
+                        <span><i class="fas fa-database"></i> PostgreSQL</span>
+                        <span><i class="fas fa-key"></i> JWT</span>
+                        <span><i class="fas fa-code"></i> Swagger</span>
+                        <span><i class="fas fa-tasks"></i> Celery</span>
+                    </div>
+                    
+                    <div class="project-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>JWT autentifikatsiya</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Product CRUD + Filter</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Buyurtma tizimi</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Celery + Redis</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-stats">
+                        <span><i class="far fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-code-branch"></i> DRF 3.14</span>
+                        <span><i class="fas fa-star"></i> 12 API</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="#" class="project-link"><i class="fab fa-github"></i> Kod</a>
+                        <a href="#" class="project-link"><i class="fas fa-book"></i> API docs</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 - Blog API (FastAPI/API) -->
+            <div class="project-card" data-category="fastapi api">
+                <div class="project-badge">FastAPI</div>
+                <div class="project-header">
+                    <div class="project-icon">
+                        <i class="fas fa-blog"></i>
+                    </div>
+                    <div class="project-links-top">
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                        <a href="#" title="Docs"><i class="fas fa-book"></i></a>
+                    </div>
+                </div>
+                
+                <div class="project-info">
+                    <h3>Blog API (FastAPI)</h3>
+                    <p>FastAPI yordamida yaratilgan blog platformasining backend qismi. Async/await, Pydantic modellar va avtomatik dokumentatsiya.</p>
+                    
+                    <div class="project-tech">
+                        <span><i class="fas fa-bolt"></i> FastAPI</span>
+                        <span><i class="fas fa-database"></i> MySQL</span>
+                        <span><i class="fas fa-lock"></i> OAuth2</span>
+                        <span><i class="fab fa-docker"></i> Docker</span>
+                        <span><i class="fas fa-code"></i> SQLAlchemy</span>
+                    </div>
+                    
+                    <div class="project-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Async/await operatsiyalar</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Pydantic validatsiya</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Auto OpenAPI docs</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Docker container</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-stats">
+                        <span><i class="far fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-code-branch"></i> FastAPI 0.104</span>
+                        <span><i class="fas fa-tachometer-alt"></i> 1200 req/s</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="#" class="project-link"><i class="fab fa-github"></i> Kod</a>
+                        <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 - Do'kon Telegram Bot (Aiogram) -->
+            <div class="project-card" data-category="aiogram bot">
+                <div class="project-badge popular">Aiogram</div>
+                <div class="project-header">
+                    <div class="project-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="project-links-top">
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" title="Telegram Bot"><i class="fab fa-telegram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="project-info">
+                    <h3>Do'kon Telegram Bot</h3>
+                    <p>Aiogram yordamida yaratilgan to'liq funksional online do'kon boti. Mahsulotlar, savat, buyurtma va to'lov tizimi.</p>
+                    
+                    <div class="project-tech">
+                        <span><i class="fab fa-python"></i> Aiogram 3.x</span>
+                        <span><i class="fas fa-database"></i> PostgreSQL</span>
+                        <span><i class="fas fa-bolt"></i> Redis</span>
+                        <span><i class="fas fa-shopping-cart"></i> Savat</span>
+                        <span><i class="fas fa-credit-card"></i> Click API</span>
+                    </div>
+                    
+                    <div class="project-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Inline keyboard menu</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Mahsulotlar katalogi</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Savat va buyurtma</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>To'lov integratsiyasi</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Admin panel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-stats">
+                        <span><i class="far fa-calendar"></i> 2024</span>
+                        <span><i class="fas fa-users"></i> 500+ users</span>
+                        <span><i class="fas fa-shopping-cart"></i> 200+ orders</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="#" class="project-link"><i class="fab fa-github"></i> Kod</a>
+                        <a href="#" class="project-link"><i class="fab fa-telegram"></i> Bot</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter uchun natija (agar hech narsa topilmasa) -->
+        <div class="no-results" style="display: none;">
+            <i class="fas fa-search"></i>
+            <h3>Hech narsa topilmadi</h3>
+            <p>Boshqa kategoriyani tanlang</p>
+        </div>
+
+        <div class="projects-more">
+            <a href="{{info.git_link}}" class="btn btn-outline" target="_blank">
+                <i class="fab fa-github"></i>
+                GitHub'da ko'rish
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">
+                    <i class="fas fa-cog"></i>
+                    Texnologiyalar
+                </span>
+                <h2 class="section-title">Ko'nikma va <span>texnologiyalar</span></h2>
+                <p class="section-description">
+                    1 yillik tajriba davomida o'rgangan texnologiyalarim
+                </p>
+            </div>
+
+            <div class="skills-wrapper">
+                <!-- Backend -->
+                <div class="skill-group">
+                    <h3><i class="fas fa-server"></i> Backend</h3>
+                    <div class="skill-items-grid">
+                        <div class="skill-card" data-level="85">
+                            <i class="fab fa-python"></i>
+                            <span>Python</span>
+                            <small>1 yil</small>
+                        </div>
+                        <div class="skill-card" data-level="80">
+                            <i class="fab fa-python"></i>
+                            <span>Django</span>
+                            <small>1 yil</small>
+                        </div>
+                        <div class="skill-card" data-level="75">
+                            <i class="fas fa-bolt"></i>
+                            <span>FastAPI</span>
+                            <small>8 oy</small>
+                        </div>
+                        <div class="skill-card" data-level="70">
+                            <i class="fab fa-python"></i>
+                            <span>DRF</span>
+                            <small>8 oy</small>
+                        </div>
+                        <div class="skill-card" data-level="75">
+                            <i class="fab fa-telegram"></i>
+                            <span>Aiogram</span>
+                            <small>9 oy</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Databases -->
+                <div class="skill-group">
+                    <h3><i class="fas fa-database"></i> Ma'lumotlar bazalari</h3>
+                    <div class="skill-items-grid">
+                        <div class="skill-card" data-level="80">
+                            <i class="fas fa-database"></i>
+                            <span>PostgreSQL</span>
+                            <small>1 yil</small>
+                        </div>
+                        <div class="skill-card" data-level="85">
+                            <i class="fas fa-database"></i>
+                            <span>SQLite</span>
+                            <small>1 yil</small>
+                        </div>
+                        <div class="skill-card" data-level="75">
+                            <i class="fas fa-database"></i>
+                            <span>MySQL</span>
+                            <small>6 oy</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="skill-group">
+                    <h3><i class="fas fa-tools"></i> Vositalar</h3>
+                    <div class="skill-items-grid">
+                        <div class="skill-card" data-level="80">
+                            <i class="fab fa-git-alt"></i>
+                            <span>Git</span>
+                            <small>1 yil</small>
+                        </div>
+                        <div class="skill-card" data-level="70">
+                            <i class="fab fa-docker"></i>
+                            <span>Docker</span>
+                            <small>Boshlang'ich</small>
+                        </div>
+                        <div class="skill-card" data-level="85">
+                            <i class="fas fa-code"></i>
+                            <span>VS Code</span>
+                            <small>1 yil</small>
+                        </div>
+                        <div class="skill-card" data-level="75">
+                            <i class="fas fa-terminal"></i>
+                            <span>Linux</span>
+                            <small>8 oy</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Currently Learning -->
+                <div class="skill-group learning">
+                    <h3><i class="fas fa-book-open"></i> O'rganayotganlarim</h3>
+                    <div class="skill-items-grid">
+                        <div class="skill-card">
+                            <i class="fab fa-docker"></i>
+                            <span>Docker</span>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fas fa-cloud"></i>
+                            <span>AWS</span>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fas fa-project-diagram"></i>
+                            <span>Microservices</span>
+                        </div>
+                        <div class="skill-card">
+                            <i class="fas fa-vial"></i>
+                            <span>Testing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Path -->
+            <div class="learning-path">
+                <h3><i class="fas fa-road"></i> O'rganish yo'nalishim</h3>
+                <div class="path-timeline">
+                    <div class="path-item">
+                        <div class="path-dot"></div>
+                        <div class="path-content">
+                            <span class="path-date">Hozir</span>
+                            <h4>Django ni chuqurlashtirish</h4>
+                            <p>DRF, Celery, WebSocket</p>
+                        </div>
+                    </div>
+                    <div class="path-item">
+                        <div class="path-dot"></div>
+                        <div class="path-content">
+                            <span class="path-date">Keyingi</span>
+                            <h4>Docker va DevOps</h4>
+                            <p>Docker, CI/CD, AWS</p>
+                        </div>
+                    </div>
+                    <div class="path-item">
+                        <div class="path-dot"></div>
+                        <div class="path-content">
+                            <span class="path-date">Kelajak</span>
+                            <h4>Microservices</h4>
+                            <p>Kafka, Kubernetes, gRPC</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <span class="section-subtitle">
+                        <i class="fas fa-paper-plane"></i>
+                        Bog'lanish
+                    </span>
+                    <h2 class="section-title">Keling, <span>tanishaylik</span></h2>
+                    
+                    <div class="contact-description">
+                        <p> Agar loyihangiz bo'lsa yoki birga ishlashni xohlasangiz, men bilan bog'lanishingiz mumkin.</p>
+                    </div>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="method-details">
+                                <h4>Email</h4>
+                                <a href="mailto:islombek.python@gmail.com">{{info.email}}</a>
+                                <small>24 soat ichida javob</small>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fab fa-telegram"></i>
+                            </div>
+                            <div class="method-details">
+                                <h4>Telegram</h4>
+                                <a href="{{info.telegram}}">Islombek</a>
+                                <small>Tez javob</small>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="method-details">
+                                <h4>Telefon</h4>
+                                <a href="tel:+998901234567">+998 {{info.phone}}</a>
+                                <small>9:00 - 18:00</small>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="method-details">
+                                <h4>Manzil</h4>
+                                <p>{{info.adress}}</p>
+                                <small>Remote ishlayman</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-social">
+                        <h4>Men bilan qoling</h4>
+                        <div class="social-links">
+                            <a href="{{info.git_link}}" class="social-link" title="GitHub" target="_blank">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="{{info.telegram}}" class="social-link" title="Telegram" target="_blank">
+                                <i class="fab fa-telegram"></i>
+                            </a>
+                            <a href="{{info.linkedin}}" class="social-link" title="LinkedIn" target="_blank">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="{{info.insta}}" class="social-link" title="Instagram" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-header">
+                        <h3>Xabar qoldirish</h3>
+                        <p>Savol yoki takliflaringiz bo'lsa, yozib qoldiring</p>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Ismingiz</label>
+                            <input type="text" id="name" placeholder="Islombek" required>
+                            <i class="fas fa-user"></i>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="example@mail.com" required>
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Mavzu</label>
+                        <input type="text" id="subject" placeholder="Ish taklifi">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Xabar</label>
+                        <textarea id="message" rows="5" placeholder="Loyihangiz haqida qisqacha..." required></textarea>
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i>
+                        Yuborish
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-bracket">{</span>
+                    <span class="logo-text">Islombek</span>
+                    <span class="logo-bracket">}</span>
+                    <span class="logo-dot">.py</span>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#home">Bosh sahifa</a>
+                    <a href="#projects">Loyihalar</a>
+                    <a href="#skills">Ko'nikmalar</a>
+                    <a href="#contact">Aloqa</a>
+                </div>
+                
+                <div class="footer-copyright">
+                    <p>© 2025 Islombek. Barcha huquqlar himoyalangan.</p>
+                    <p class="footer-made">
+                       
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Alohida JS fayl -->
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
